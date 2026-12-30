@@ -213,17 +213,6 @@ class _WebShellAppearancePageState extends State<WebShellAppearancePage> {
             scope: '用于应用内 Web 的移动布局',
             onTap: () => _chooseZoom(snapshot.zoom),
           ),
-          const Divider(height: 24),
-          const _SectionHeading('引擎 Web 界面'),
-          SwitchListTile(
-            secondary: const Icon(Icons.phone_iphone_outlined),
-            title: const Text('官方推荐手机布局'),
-            subtitle: const Text('社区移动布局插件 · 重启引擎后生效'),
-            value: snapshot.officialMobileLayout,
-            onChanged: _busy
-                ? null
-                : (enabled) => _update({'officialMobileLayout': enabled}),
-          ),
         ],
       ],
     );
