@@ -5095,10 +5095,10 @@ runCatching { (application as DshApp).supervisor.webUrl() }
         /**
          * 手机 UI 方案（v1.4.67，宝宝要求）：内置两套竖屏布局插件，用哪个由用户选。
          *
-         * · false（默认）= 我们自制的 narrow-sidebar / narrow-settings / narrow-rightbar
-         *   三件套。更轻、行为可预期，是长期使用的默认。
-         * · true = 社区插件 @xiaopb/dsh-mobile-layout（「官方推荐手机 UI」）。
+         * · true（默认）= 社区插件 @xiaopb/dsh-mobile-layout（「官方推荐手机 UI」）。
          *   抽屉 / 底部操作条 / 全屏设置页，视觉更接近官方 App。
+         * · false = 我们自制的 narrow-sidebar / narrow-settings / narrow-rightbar
+         *   三件套。更轻、行为可预期。
          *
          * 两者互斥：overlay 里按这个开关把另一个标成 disabled，引擎不会同时加载。
          */
@@ -5107,7 +5107,7 @@ runCatching { (application as DshApp).supervisor.webUrl() }
         @JvmStatic
         fun officialMobileUiEnabled(ctx: Context): Boolean =
             ctx.getSharedPreferences(PREFS_UI, Context.MODE_PRIVATE)
-                .getBoolean(KEY_OFFICIAL_MOBILE_UI, true)
+                .getBoolean(KEY_OFFICIAL_MOBILE_UI, false)
 
         @JvmStatic
         fun setOfficialMobileUiEnabled(ctx: Context, on: Boolean) {
