@@ -23,7 +23,7 @@ void main() {
       'immersive': 'status',
       'dock': 'left',
       'zoom': 95,
-      'officialMobileLayout': false,
+      'officialMobileLayout': true,
     };
     failRead = false;
     failWrite = false;
@@ -115,12 +115,12 @@ void main() {
       writeGate = Completer<void>();
       await tester.tap(layout);
       await tester.pump();
-      expect(calls.last.arguments, {'officialMobileLayout': true});
-      expect(tester.widget<SwitchListTile>(layout).value, isFalse);
+      expect(calls.last.arguments, {'officialMobileLayout': false});
+      expect(tester.widget<SwitchListTile>(layout).value, isTrue);
       expect(tester.widget<SwitchListTile>(layout).onChanged, isNull);
       writeGate!.complete();
       await tester.pumpAndSettle();
-      expect(tester.widget<SwitchListTile>(layout).value, isTrue);
+      expect(tester.widget<SwitchListTile>(layout).value, isFalse);
       expect(calls.map((call) => call.method), [
         'appearanceExtrasGet',
         'appearanceExtrasSet',
@@ -143,13 +143,13 @@ void main() {
     expect(find.text('未能保存 Web 外观设置'), findsOneWidget);
     expect(
       tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      false,
+      true,
     );
     failWrite = false;
     await _tap(tester, find.byType(SwitchListTile));
     expect(
       tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      true,
+      false,
     );
   });
 }
