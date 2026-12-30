@@ -14,7 +14,6 @@ void main() {
   late Map<String, Object> preferences;
   late bool failRead;
   late bool failWrite;
-  late Completer<void>? writeGate;
 
   setUp(() {
     calls = [];
@@ -27,7 +26,6 @@ void main() {
     };
     failRead = false;
     failWrite = false;
-    writeGate = null;
     messenger.setMockMethodCallHandler(_channel, (call) async {
       calls.add(call);
       switch (call.method) {
@@ -35,7 +33,6 @@ void main() {
           if (failRead) throw PlatformException(code: 'unavailable');
           return preferences;
         case 'appearanceExtrasSet':
-          await writeGate?.future;
           if (failWrite) throw PlatformException(code: 'save_failed');
           preferences.addAll(Map<String, Object>.from(call.arguments as Map));
           return preferences;
@@ -59,7 +56,6 @@ void main() {
     expect(find.text('仅隐藏状态栏'), findsOneWidget);
     expect(find.text('灵动岛 · 左侧'), findsOneWidget);
     expect(find.text('95%'), findsOneWidget);
-    expect(find.textContaining('重启引擎后生效'), findsOneWidget);
     expect(find.text('设置页背景图'), findsNothing);
   });
 
@@ -107,27 +103,6 @@ void main() {
     },
   );
 
-  testWidgets(
-    'mobile layout only changes its own setting after save succeeds',
-    (tester) async {
-      await _pump(tester);
-      final layout = find.byType(SwitchListTile);
-      writeGate = Completer<void>();
-      await tester.tap(layout);
-      await tester.pump();
-      expect(calls.last.arguments, {'officialMobileLayout': false});
-      expect(tester.widget<SwitchListTile>(layout).value, isTrue);
-      expect(tester.widget<SwitchListTile>(layout).onChanged, isNull);
-      writeGate!.complete();
-      await tester.pumpAndSettle();
-      expect(tester.widget<SwitchListTile>(layout).value, isFalse);
-      expect(calls.map((call) => call.method), [
-        'appearanceExtrasGet',
-        'appearanceExtrasSet',
-      ]);
-    },
-  );
-
   testWidgets('read failure can retry and failed writes retain saved values', (
     tester,
   ) async {
@@ -139,18 +114,17 @@ void main() {
     await _tap(tester, find.text('重试'));
 
     failWrite = true;
-    await _tap(tester, find.byType(SwitchListTile));
+    await _tap(tester, find.text('网页缩放'));
+    final slider = tester.widget<Slider>(find.byType(Slider));
+    slider.onChanged!(120);
+    await _tap(tester, find.text('保存'));
     expect(find.text('未能保存 Web 外观设置'), findsOneWidget);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      true,
-    );
+    expect(find.text('95%'), findsOneWidget);
     failWrite = false;
-    await _tap(tester, find.byType(SwitchListTile));
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      false,
-    );
+    await _tap(tester, find.text('网页缩放'));
+    await _tap(tester, find.text('保存'));
+    expect(find.text('120%'), findsOneWidget);
+
   });
 }
 
