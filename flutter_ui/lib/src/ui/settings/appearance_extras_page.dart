@@ -236,7 +236,7 @@ class _AppearanceSnapshot {
       immersive = _choiceValue(data['immersive'], _immersiveModes),
       dock = _choiceValue(data['dock'], _docks),
       zoom = (data['zoom'] as int).clamp(_minZoom, _maxZoom),
-      officialMobileLayout = data['officialMobileLayout'] as bool;
+      officialMobileLayout = data['officialMobileLayout'] as bool? ?? true;
 
   final String orientation;
   final String immersive;
