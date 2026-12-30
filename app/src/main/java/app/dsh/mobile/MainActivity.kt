@@ -5107,7 +5107,7 @@ runCatching { (application as DshApp).supervisor.webUrl() }
         @JvmStatic
         fun officialMobileUiEnabled(ctx: Context): Boolean =
             ctx.getSharedPreferences(PREFS_UI, Context.MODE_PRIVATE)
-                .getBoolean(KEY_OFFICIAL_MOBILE_UI, false)
+                .getBoolean(KEY_OFFICIAL_MOBILE_UI, true)
 
         @JvmStatic
         fun setOfficialMobileUiEnabled(ctx: Context, on: Boolean) {
