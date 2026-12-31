@@ -258,7 +258,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.dsh.mobile"
+        // Fork 构建使用独立包名，可与官方/已安装版本共存安装。
+        applicationId = "app.dsh.mobile.fork"
         buildConfigField("boolean", "HAS_GECKO", withGecko.toString())
         minSdk = 26
         // 关键决策：targetSdk 28 —— sideload 分发，豁免 Android 10+ 的 W^X 限制，
